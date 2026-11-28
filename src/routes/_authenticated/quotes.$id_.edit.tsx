@@ -14,7 +14,9 @@ function EditQuote() {
   const { data: q } = useQuery({ queryKey: ["quote", id], queryFn: () => getQuoteFull(id) });
   return (
     <AppShell title="Edit quote" back={<Link to="/quotes/$id" params={{ id }} className={backCls}>← Back to quote</Link>}>
-      {!q ? <div className="card-surface h-64 animate-pulse" /> : (
+      {!q ? <div className="card-surface h-64 animate-pulse" /> : q.status === "approved" || q.status === "invoiced" ? (
+        <p className="card-surface p-5">This quote was approved, so it can't be edited. Add further work as a change from the quote page.</p>
+      ) : (
         <QuoteEditor
           quoteId={id}
           initial={{
