@@ -50,6 +50,11 @@ const SAMPLES: SeedQuote[] = [
   },
 ];
 
+async function approveSample(token: string, changeId?: string) {
+  const { error } = await supabase.rpc("approve_shared", { _token: token, _client_name: "Sam (sample)", ...(changeId ? { _change_order_id: changeId } : {}) });
+  if (error) throw error;
+}
+
 /** Fills an empty demo account with two sample quotes. Safe to call more than once. */
 async function seedDemo() {
   const { count, error: countError } = await supabase.from("quotes").select("id", { count: "exact", head: true });
@@ -64,8 +69,8 @@ async function seedDemo() {
     if (client.error) throw client.error;
     const quote = await supabase
       .from("quotes")
-      .insert({ client_id: client.data.id, title: s.title, scope_summary: s.summary, revision_policy: REVISIONS, currency: "USD", status: s.status })
-      .select("id")
+      .insert({ client_id: client.data.id, title: s.title, scope_summary: s.summary, revision_policy: REVISIONS, currency: "USD" })
+      .select("id, share_token")
       .single();
     if (quote.error) throw quote.error;
     const quote_id = quote.data.id;
@@ -81,19 +86,19 @@ async function seedDemo() {
     ]);
     if (scope.error) throw scope.error;
 
-    if (s.status === "approved") {
-      const approval = await supabase.from("approvals").insert({ quote_id, client_name: "Sam (sample)" });
-      if (approval.error) throw approval.error;
-    }
+    const sent = await supabase.from("quotes").update({ status: "sent" }).eq("id", quote_id);
+    if (sent.error) throw sent.error;
+
+    // Sample approvals go through the same step a client uses on the share page.
+    if (s.status === "approved") await approveSample(quote.data.share_token);
     if (s.change) {
       const change = await supabase
         .from("change_orders")
-        .insert({ quote_id, request_text: s.change.request, description: s.change.description, amount: s.change.amount, status: "approved" })
+        .insert({ quote_id, request_text: s.change.request, description: s.change.description, amount: s.change.amount, status: "pending" })
         .select("id")
         .single();
       if (change.error) throw change.error;
-      const approval = await supabase.from("approvals").insert({ quote_id, change_order_id: change.data.id, client_name: "Sam (sample)" });
-      if (approval.error) throw approval.error;
+      await approveSample(quote.data.share_token, change.data.id);
     }
   }
 }
