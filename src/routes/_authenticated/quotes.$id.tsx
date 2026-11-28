@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { getQuoteFull, getProfile, quoteTotals, type QuoteFull } from "@/lib/data";
 import { dueDaysFromTerms, formatMoney, lineTotal } from "@/lib/money";
-import { formatDate, withLink } from "@/lib/shield";
+import { formatDate, withLink, localDate } from "@/lib/shield";
 
 export const Route = createFileRoute("/_authenticated/quotes/$id")({
   head: () => ({ meta: [{ title: "Quote — QuoteForge" }, { name: "description", content: "Quote details." }, { property: "og:title", content: "Quote — QuoteForge" }, { property: "og:description", content: "Quote details." }] }),
@@ -64,8 +64,8 @@ function Detail({ q }: { q: QuoteFull }) {
       if (fresh.invoices[0]) { navigate({ to: "/invoices/$id", params: { id: fresh.invoices[0].id } }); return; }
       const p = await getProfile();
       const { count } = await supabase.from("invoices").select("id", { count: "exact", head: true });
-      const due = new Date(Date.now() + dueDaysFromTerms(p.payment_terms) * 864e5).toISOString().slice(0, 10);
-      const { data, error } = await supabase.from("invoices").insert({ quote_id: q.id, invoice_number: `INV-${new Date().getFullYear()}-${String((count ?? 0) + 1).padStart(4, "0")}`, due_date: due, total: quoteTotals(fresh).total }).select("id").single();
+      const due = localDate(dueDaysFromTerms(p.payment_terms));
+      const { data, error } = await supabase.from("invoices").insert({ quote_id: q.id, invoice_number: `INV-${new Date().getFullYear()}-${String((count ?? 0) + 1).padStart(4, "0")}`, issue_date: localDate(), due_date: due, total: quoteTotals(fresh).total }).select("id").single();
       if (error) throw error;
       const updated = await supabase.from("quotes").update({ status: "invoiced" }).eq("id", q.id);
       if (updated.error) throw updated.error;
