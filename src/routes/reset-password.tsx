@@ -88,6 +88,7 @@ function ResetPasswordPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+            <p className="text-xs text-muted-foreground">At least 6 characters.</p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="confirm">Type it again</Label>

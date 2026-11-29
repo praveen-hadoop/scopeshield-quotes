@@ -18,7 +18,7 @@ export function LiveExample() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const show = (at: number) => `transition duration-500 ${step >= at ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`;
+  const show = (at: number) => `transition duration-500 ${step >= at ? "opacity-100 translate-y-0" : "opacity-25 translate-y-1"}`;
 
   return (
     <figure className="card-surface space-y-3 p-4 sm:p-5" aria-label="Example: a client request becomes a paid change">
