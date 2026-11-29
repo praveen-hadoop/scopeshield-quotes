@@ -11,9 +11,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "QuoteForge — From quote to paid change" },
+      { title: "ScopeShield — From quote to paid change" },
       { name: "description", content: "Write clear web design quotes with AI, check client requests against scope, and get priced changes approved." },
-      { property: "og:title", content: "QuoteForge — From quote to paid change" },
+      { property: "og:title", content: "ScopeShield — From quote to paid change" },
       { property: "og:description", content: "Clear scope, priced change orders, approval on your client's phone, one-click invoices." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -17,7 +17,7 @@ import { formatMoney, lineTotal } from "@/lib/money";
 import { fillReply, VERDICT_LABEL, withLink } from "@/lib/shield";
 
 export const Route = createFileRoute("/_authenticated/quotes/$id_/shield")({
-  head: () => ({ meta: [{ title: "Scope-Creep Shield — QuoteForge" }, { name: "description", content: "Check a client request against the agreed scope." }] }),
+  head: () => ({ meta: [{ title: "Scope-Creep Shield — ScopeShield" }, { name: "description", content: "Check a client request against the agreed scope." }] }),
   component: ShieldPage,
 });
 

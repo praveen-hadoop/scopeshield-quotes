@@ -1,8 +1,8 @@
 # ScopeShield Quotes
 
-Build a mobile-first web app called "QuoteForge" for freelance web designers and small web agencies. It creates quotes and invoices and protects freelancers from scope creep. Keep the first version small and working end to end.
+Build a mobile-first web app called "ScopeShield" for freelance web designers and small web agencies. It creates quotes and invoices and protects freelancers from scope creep. Keep the first version small and working end to end.
 
-Problem it solves: Freelancers do unpaid extra work because quotes are vague and clients keep asking for "just one more thing". QuoteForge writes quotes with a clear Included and Not Included list, then checks any later client request against that scope and drafts a priced change order.
+Problem it solves: Freelancers do unpaid extra work because quotes are vague and clients keep asking for "just one more thing". ScopeShield writes quotes with a clear Included and Not Included list, then checks any later client request against that scope and drafts a priced change order.
 
 Auth and data: Email and password sign up and login. Each user sees only their own data (row-level security). Use the built-in Lovable Cloud database.
 

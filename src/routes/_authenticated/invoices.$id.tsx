@@ -9,7 +9,7 @@ import { computeTotals, formatMoney, lineTotal } from "@/lib/money";
 import { billedChanges, formatDate } from "@/lib/shield";
 
 export const Route = createFileRoute("/_authenticated/invoices/$id")({
-  head: () => ({ meta: [{ title: "Invoice — QuoteForge" }, { name: "description", content: "Printable invoice." }, { property: "og:title", content: "Invoice — QuoteForge" }, { property: "og:description", content: "Printable invoice." }] }),
+  head: () => ({ meta: [{ title: "Invoice — ScopeShield" }, { name: "description", content: "Printable invoice." }, { property: "og:title", content: "Invoice — ScopeShield" }, { property: "og:description", content: "Printable invoice." }] }),
   component: InvoiceView,
 });
 

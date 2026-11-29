@@ -7,8 +7,8 @@ import { supabase } from "@/integrations/supabase/client";
 export function Brand({ className = "" }: { className?: string }) {
   return (
     <span className={`flex items-center gap-2.5 text-lg font-bold tracking-tight ${className}`}>
-      <span aria-hidden className="grid h-8 w-8 place-items-center rounded-[10px] bg-primary text-sm font-extrabold text-primary-foreground">Q</span>
-      QuoteForge
+      <span aria-hidden className="grid h-8 w-8 place-items-center rounded-[10px] bg-primary text-sm font-extrabold text-primary-foreground">S</span>
+      ScopeShield
     </span>
   );
 }

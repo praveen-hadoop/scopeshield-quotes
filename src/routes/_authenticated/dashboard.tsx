@@ -11,9 +11,9 @@ import { recoveredByCurrency } from "@/lib/shield";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — QuoteForge" },
+      { title: "Dashboard — ScopeShield" },
       { name: "description", content: "Your quotes and invoices." },
-      { property: "og:title", content: "Dashboard — QuoteForge" },
+      { property: "og:title", content: "Dashboard — ScopeShield" },
       { property: "og:description", content: "Your quotes and invoices." },
     ],
   }),
@@ -70,7 +70,7 @@ function Dashboard() {
         <div className="card-surface px-6 py-12 text-center">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-primary-soft text-primary"><FileText className="h-6 w-6" /></div>
           <h2 className="mt-5 text-xl font-bold">No quotes yet</h2>
-          <p className="mx-auto mt-2 max-w-xs text-muted-foreground">Describe your next job in a sentence and QuoteForge will draft a clear, scoped quote.</p>
+          <p className="mx-auto mt-2 max-w-xs text-muted-foreground">Describe your next job in a sentence and ScopeShield will draft a clear, scoped quote.</p>
           <Button asChild className="mt-6"><Link to="/quotes/new">Create your first quote</Link></Button>
         </div>
       ) : (

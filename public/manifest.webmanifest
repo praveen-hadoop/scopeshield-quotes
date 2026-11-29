@@ -1,6 +1,6 @@
 {
-  "name": "QuoteForge",
-  "short_name": "QuoteForge",
+  "name": "ScopeShield",
+  "short_name": "ScopeShield",
   "description": "From quote to paid change.",
   "start_url": "/dashboard",
   "scope": "/",

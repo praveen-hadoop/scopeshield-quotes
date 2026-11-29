@@ -12,7 +12,7 @@ import { getProfile, type Profile } from "@/lib/data";
 import { CURRENCIES } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/settings")({
-  head: () => ({ meta: [{ title: "Settings — QuoteForge" }, { name: "description", content: "Business defaults." }, { property: "og:title", content: "Settings — QuoteForge" }, { property: "og:description", content: "Business defaults." }] }),
+  head: () => ({ meta: [{ title: "Settings — ScopeShield" }, { name: "description", content: "Business defaults." }, { property: "og:title", content: "Settings — ScopeShield" }, { property: "og:description", content: "Business defaults." }] }),
   component: SettingsPage,
 });
 

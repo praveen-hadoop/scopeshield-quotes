@@ -5,7 +5,7 @@ import { QuoteEditor } from "@/components/QuoteEditor";
 import { getProfile } from "@/lib/data";
 
 export const Route = createFileRoute("/_authenticated/quotes/new")({
-  head: () => ({ meta: [{ title: "New quote — QuoteForge" }, { name: "description", content: "Draft a scoped quote with AI." }, { property: "og:title", content: "New quote — QuoteForge" }, { property: "og:description", content: "Draft a scoped quote with AI." }] }),
+  head: () => ({ meta: [{ title: "New quote — ScopeShield" }, { name: "description", content: "Draft a scoped quote with AI." }, { property: "og:title", content: "New quote — ScopeShield" }, { property: "og:description", content: "Draft a scoped quote with AI." }] }),
   component: NewQuote,
 });
 

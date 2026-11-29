@@ -20,10 +20,10 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
-      { title: "Log in — QuoteForge" },
-      { name: "description", content: "Log in or create your QuoteForge account." },
-      { property: "og:title", content: "Log in — QuoteForge" },
-      { property: "og:description", content: "Log in or create your QuoteForge account." },
+      { title: "Log in — ScopeShield" },
+      { name: "description", content: "Log in or create your ScopeShield account." },
+      { property: "og:title", content: "Log in — ScopeShield" },
+      { property: "og:description", content: "Log in or create your ScopeShield account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

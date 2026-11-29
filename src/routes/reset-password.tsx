@@ -11,7 +11,7 @@ import { resetLinkDone } from "@/lib/reset-link";
 export const Route = createFileRoute("/reset-password")({
   ssr: false,
   head: () => ({
-    meta: [{ title: "Set a new password — QuoteForge" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Set a new password — ScopeShield" }, { name: "robots", content: "noindex" }],
   }),
   component: ResetPasswordPage,
 });

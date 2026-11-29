@@ -5,7 +5,7 @@ import { QuoteEditor } from "@/components/QuoteEditor";
 import { getQuoteFull } from "@/lib/data";
 
 export const Route = createFileRoute("/_authenticated/quotes/$id_/edit")({
-  head: () => ({ meta: [{ title: "Edit quote — QuoteForge" }, { name: "description", content: "Edit your quote." }, { property: "og:title", content: "Edit quote — QuoteForge" }, { property: "og:description", content: "Edit your quote." }] }),
+  head: () => ({ meta: [{ title: "Edit quote — ScopeShield" }, { name: "description", content: "Edit your quote." }, { property: "og:title", content: "Edit quote — ScopeShield" }, { property: "og:description", content: "Edit your quote." }] }),
   component: EditQuote,
 });
 

@@ -12,7 +12,7 @@ import { dueDaysFromTerms, formatMoney, lineTotal } from "@/lib/money";
 import { formatDate, withLink, localDate } from "@/lib/shield";
 
 export const Route = createFileRoute("/_authenticated/quotes/$id")({
-  head: () => ({ meta: [{ title: "Quote — QuoteForge" }, { name: "description", content: "Quote details." }, { property: "og:title", content: "Quote — QuoteForge" }, { property: "og:description", content: "Quote details." }] }),
+  head: () => ({ meta: [{ title: "Quote — ScopeShield" }, { name: "description", content: "Quote details." }, { property: "og:title", content: "Quote — ScopeShield" }, { property: "og:description", content: "Quote details." }] }),
   component: QuoteDetail,
 });
 

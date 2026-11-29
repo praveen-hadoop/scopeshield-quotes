@@ -14,7 +14,7 @@ export const Route = createFileRoute("/share/$token")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Your quote — QuoteForge" },
+      { title: "Your quote — ScopeShield" },
       { name: "description", content: "Review and approve your quote." },
       { name: "robots", content: "noindex, nofollow" },
       { name: "referrer", content: "no-referrer" },
@@ -176,7 +176,7 @@ function SharedQuote({ token, d, reload }: { token: string; d: Shared; reload: (
         </p>
       ) : null}
 
-      <p className="pb-4 pt-2 text-center text-xs text-muted-foreground">Sent with QuoteForge</p>
+      <p className="pb-4 pt-2 text-center text-xs text-muted-foreground">Sent with ScopeShield</p>
     </div>
   );
 }
