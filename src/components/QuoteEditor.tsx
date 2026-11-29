@@ -28,6 +28,12 @@ export type EditorValue = {
   excluded: string[];
 };
 
+const JOB_EXAMPLES = [
+  { label: "Bakery website", text: "Five page website for a bakery with logo, contact form and hosting setup" },
+  { label: "Dental clinic", text: "Four page website for a dental clinic: home, services, team and contact, with an appointment request form. No online payments." },
+  { label: "Photographer portfolio", text: "One page portfolio website for a photographer with a photo gallery and contact form" },
+];
+
 export function QuoteEditor({ initial, quoteId }: { initial: EditorValue; quoteId?: string }) {
   const [v, setV] = useState<EditorValue>(initial);
   const [generating, setGenerating] = useState(false);
@@ -122,6 +128,14 @@ export function QuoteEditor({ initial, quoteId }: { initial: EditorValue; quoteI
         <div className="space-y-2">
           <Label htmlFor="desc">Describe the job</Label>
           <Textarea id="desc" rows={5} className="min-h-32 text-base" value={v.description} onChange={(e) => set("description", e.target.value)} placeholder="Five page website for a bakery with logo, contact form and hosting setup" />
+          {!hasDraft && !v.description.trim() && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs text-muted-foreground">Try an example:</span>
+              {JOB_EXAMPLES.map((x) => (
+                <button key={x.label} type="button" onClick={() => set("description", x.text)} className="min-h-9 rounded-full border px-3 text-xs text-muted-foreground hover:text-foreground">{x.label}</button>
+              ))}
+            </div>
+          )}
         </div>
         <Button size="lg" className="w-full" onClick={runAI} disabled={generating || v.description.trim().length < 10}>
           {generating ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}

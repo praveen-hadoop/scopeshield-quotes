@@ -77,9 +77,10 @@ function Shield({ q }: { q: QuoteFull }) {
       <section className="card-surface space-y-3 p-4 sm:p-5">
         <Label htmlFor="req" className="sr-only">Client request</Label>
         <Textarea id="req" rows={4} className="min-h-28 text-base" value={request} onChange={(e) => { setRequest(e.target.value); setResult(null); }} placeholder="Paste their message from WhatsApp or email" />
-        <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs text-muted-foreground">Try an example:</span>
           {EXAMPLES.map((x) => (
-            <button key={x} type="button" onClick={() => { setRequest(x); setResult(null); }} className="min-h-9 shrink-0 rounded-full border px-3 text-xs text-muted-foreground hover:text-foreground">{x}</button>
+            <button key={x} type="button" onClick={() => { setRequest(x); setResult(null); }} className="min-h-9 rounded-2xl border px-3 py-2 text-left text-xs text-muted-foreground hover:text-foreground">{x}</button>
           ))}
         </div>
         <Button size="lg" className="w-full" onClick={run} disabled={busy || request.trim().length < 3}>
@@ -177,7 +178,7 @@ function Result({ q, request, v }: { q: QuoteFull; request: string; v: ScopeVerd
         ) : (
           <ShareActions message={extra && tab === "charge" ? withLink(message, link) : message} subject={subject} email={q.clients?.email ?? ""} />
         )}
-        {extra && tab === "charge" && added && <p className="text-sm text-muted-foreground">Your message now includes the approval link.</p>}
+        {extra && tab === "charge" && added && <p className="text-sm text-muted-foreground">The approval link is added when you send or copy this message.</p>}
         {extra && tab === "goodwill" && <p className="text-sm text-muted-foreground">{added ? "You already added this change to the quote." : "Nothing is added to the quote."}</p>}
         {v.verdict === "needs_clarity" && <p className="text-sm text-muted-foreground">When they answer, paste the reply above and check again.</p>}
       </section>

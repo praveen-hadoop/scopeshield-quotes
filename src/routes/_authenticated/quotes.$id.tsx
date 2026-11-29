@@ -119,7 +119,9 @@ function Detail({ q }: { q: QuoteFull }) {
       <section className="card-surface space-y-3 p-4 sm:p-5">
         <h2 className="text-lg font-bold">Send to your client</h2>
         <p className="text-sm text-muted-foreground">
-          {pending.length > 0 && !invoiced ? "They can approve the extra work from their phone, without an account." : "They can read and approve it from their phone, without an account."}
+          {pending.length > 0 && !invoiced ? "They can approve the extra work from their phone, without an account."
+            : quoteApproval || invoiced ? "Send your client the latest version of this quote."
+            : "They can read and approve it from their phone, without an account."}
         </p>
         <ShareActions message={withLink(intro, link, "View it here")} subject={q.title} email={q.clients?.email ?? ""} onShare={markSent} />
         <div className="grid grid-cols-2 gap-2">

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Brand } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/PasswordInput";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { resetLinkDone } from "@/lib/reset-link";
@@ -80,9 +80,8 @@ function ResetPasswordPage() {
           <h1 className="text-3xl font-bold">Set a new password</h1>
           <div className="space-y-2">
             <Label htmlFor="password">New password</Label>
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
               minLength={6}
               autoComplete="new-password"
               required
@@ -92,9 +91,8 @@ function ResetPasswordPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="confirm">Type it again</Label>
-            <Input
+            <PasswordInput
               id="confirm"
-              type="password"
               minLength={6}
               autoComplete="new-password"
               required

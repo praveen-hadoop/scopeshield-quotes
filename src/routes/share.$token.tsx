@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Ban, Check, Loader2 } from "lucide-react";
+import { PageLoading } from "@/components/PageLoading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,6 +13,7 @@ import { formatDate } from "@/lib/shield";
 
 export const Route = createFileRoute("/share/$token")({
   ssr: false,
+  pendingComponent: () => <PageLoading className="theme-light" />,
   head: () => ({
     meta: [
       { title: "Your quote — ScopeShield" },
@@ -69,7 +71,14 @@ function SharedQuote({ token, d, reload }: { token: string; d: Shared; reload: (
   const totals = computeTotals(d.items, q.tax_percent, approvedChanges.map((c) => c.amount));
   const quoteApproval = d.approvals.find((a) => !a.change_order_id);
   const needsQuoteApproval = !quoteApproval && (q.status === "draft" || q.status === "sent");
-  const somethingToApprove = needsQuoteApproval || pending.length > 0;
+
+  // Shown next to the first approve button on the page, so nobody has to scroll back up.
+  const nameField = (
+    <section className="card-surface space-y-2 p-5">
+      <Label htmlFor="approver">Your full name</Label>
+      <Input id="approver" autoComplete="name" maxLength={200} value={name} onChange={(e) => setName(e.target.value)} placeholder="Type your name to approve" />
+    </section>
+  );
 
   async function approve(changeId?: string) {
     if (!name.trim()) {
@@ -93,12 +102,7 @@ function SharedQuote({ token, d, reload }: { token: string; d: Shared; reload: (
         <p className="mt-1 text-muted-foreground">Prepared for {d.client?.name ?? "you"} · {formatDate(q.created_at)}</p>
       </header>
 
-      {somethingToApprove && (
-        <section className="card-surface space-y-2 p-5">
-          <Label htmlFor="approver">Your full name</Label>
-          <Input id="approver" autoComplete="name" maxLength={200} value={name} onChange={(e) => setName(e.target.value)} placeholder="Type your name to approve" />
-        </section>
-      )}
+      {pending.length > 0 && nameField}
 
       {pending.map((c) => (
         <section key={c.id} className="card-surface overflow-hidden">
@@ -165,6 +169,8 @@ function SharedQuote({ token, d, reload }: { token: string; d: Shared; reload: (
         ))}
         {q.revision_policy && <p className="text-sm text-muted-foreground sm:col-span-2">{q.revision_policy}</p>}
       </section>
+
+      {pending.length === 0 && needsQuoteApproval && nameField}
 
       {needsQuoteApproval ? (
         <Button size="lg" className="w-full" disabled={busy !== null} onClick={() => approve()}>

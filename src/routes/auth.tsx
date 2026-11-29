@@ -1,8 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
+import { Mail } from "lucide-react";
 import { Brand } from "@/components/AppShell";
 import { DemoButton } from "@/components/DemoButton";
+import { PasswordInput } from "@/components/PasswordInput";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,15 +41,39 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const [wrong, setWrong] = useState(false);
+
+  function changeMode(next: Mode) {
+    setWrong(false);
+    setMode(next);
+  }
+
+  async function sendReset() {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/reset-password" });
+    if (error) throw error;
+    setMode("forgot");
+    setSent(true);
+  }
+
+  async function emailResetLink() {
+    setBusy(true);
+    try {
+      await sendReset();
+      setWrong(false);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
+    setWrong(false);
     try {
       if (mode === "forgot") {
-        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/reset-password" });
-        if (error) throw error;
-        setSent(true);
+        await sendReset();
       } else if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/dashboard" } });
         if (error) throw error;
@@ -60,7 +86,8 @@ function AuthPage() {
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : "Something went wrong";
-      toast.error(message === "Invalid login credentials" ? "Wrong email or password. Use “Forgot password?” to set a new one." : message);
+      if (message === "Invalid login credentials") setWrong(true);
+      else toast.error(message);
     } finally {
       setBusy(false);
     }
@@ -77,21 +104,27 @@ function AuthPage() {
           ) : (
             <p className="mt-2 text-muted-foreground">We sent a confirmation link to <b className="text-foreground">{email}</b>. Click it to finish creating your account.</p>
           )}
-          <Button variant="outline" className="mt-6 w-full" onClick={() => { setSent(false); setMode("login"); }}>Back to log in</Button>
+          <Button variant="outline" className="mt-6 w-full" onClick={() => { setSent(false); changeMode("login"); }}>Back to log in</Button>
         </div>
       ) : (
         <>
           <form onSubmit={submit} className="card-surface space-y-5 p-6">
             <h1 className="text-3xl font-bold">{TITLES[mode]}</h1>
-            <div className="space-y-2"><Label htmlFor="email">Email</Label><Input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+            <div className="space-y-2"><Label htmlFor="email">Email</Label><Input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => { setEmail(e.target.value); setWrong(false); }} /></div>
             {mode !== "forgot" && (
-              <div className="space-y-2"><Label htmlFor="password">Password</Label><Input id="password" type="password" minLength={6} autoComplete={mode === "login" ? "current-password" : "new-password"} required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+              <div className="space-y-2"><Label htmlFor="password">Password</Label><PasswordInput id="password" minLength={6} autoComplete={mode === "login" ? "current-password" : "new-password"} required value={password} onChange={(e) => { setPassword(e.target.value); setWrong(false); }} />{mode === "signup" && <p className="text-sm text-muted-foreground">At least 6 characters.</p>}</div>
             )}
             {mode === "login" && (
-              <button type="button" className="-mt-3 flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4" onClick={() => setMode("forgot")}>Forgot password?</button>
+              <button type="button" className="-mt-3 flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4" onClick={() => changeMode("forgot")}>Forgot password?</button>
+            )}
+            {wrong && mode === "login" && (
+              <div role="alert" className="space-y-3 rounded-2xl bg-warning-soft p-4 text-sm">
+                <p>That email and password do not match. Try again, or get a link to set a new password.</p>
+                <Button type="button" variant="secondary" className="w-full" onClick={emailResetLink} disabled={busy}><Mail />Email me a reset link</Button>
+              </div>
             )}
             <Button type="submit" size="lg" className="w-full" disabled={busy}>{busy ? "Please wait…" : ACTIONS[mode]}</Button>
-            <button type="button" className="min-h-11 w-full text-sm text-muted-foreground" onClick={() => setMode(mode === "login" ? "signup" : "login")}>
+            <button type="button" className="min-h-11 w-full text-sm text-muted-foreground" onClick={() => changeMode(mode === "login" ? "signup" : "login")}>
               {mode === "login" ? "New here? Create an account" : mode === "signup" ? "Already have an account? Log in" : "Back to log in"}
             </button>
           </form>
