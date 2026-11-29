@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { ShieldCheck, Sparkles, Smartphone } from "lucide-react";
 import { Brand } from "@/components/AppShell";
 import { DemoButton } from "@/components/DemoButton";
+import { resetLinkPending } from "@/lib/reset-link";
 import { LiveExample } from "@/components/LiveExample";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -30,7 +31,7 @@ const STEPS = [
 function Index() {
   const navigate = useNavigate();
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => { if (data.session) navigate({ to: "/dashboard" }); });
+    supabase.auth.getSession().then(({ data }) => { if (data.session) navigate({ to: resetLinkPending() ? "/reset-password" : "/dashboard" }); });
   }, [navigate]);
   return (
     <div className="mx-auto max-w-5xl px-5 pb-14">
